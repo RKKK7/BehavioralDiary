@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Entries - Behavioral Diary</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container diary-container">
+        <div class="card">
+            <div class="nav-header">
+                <h1>📖 My Diary</h1>
+                <div class="user-info">
+                    <span class="user-name">👤 <span id="username-display"></span></span>
+                    <button onclick="handleLogout()" class="btn btn-logout">Logout</button>
+                </div>
+            </div>
+            
+            <div class="nav-links">
+                <a href="diary.html">✍️ Write Entry</a>
+                <a href="view-entries.html">📚 View Entries</a>
+            </div>
+            
+            <div id="status-message" class="status-message"></div>
+            
+            <div id="loading" class="loading">
+                Loading your entries...
+            </div>
+            
+            <div id="entries-container" class="entries-container">
+                <!-- Entries will be loaded here dynamically -->
+            </div>
+        </div>
+    </div>
+    
+    <script src="js/config.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/diary.js"></script>
+    <script>
+        // Initialize view entries page
+        initViewEntriesPage();
+    </script>
+</body>
+</html>

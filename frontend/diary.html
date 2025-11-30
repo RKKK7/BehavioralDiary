@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Write Entry - Behavioral Diary</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container diary-container">
+        <div class="card">
+            <div class="nav-header">
+                <h1>📖 My Diary</h1>
+                <div class="user-info">
+                    <span class="user-name">👤 <span id="username-display"></span></span>
+                    <button onclick="handleLogout()" class="btn btn-logout">Logout</button>
+                </div>
+            </div>
+            
+            <div class="nav-links">
+                <a href="diary.html">✍️ Write Entry</a>
+                <a href="view-entries.html">📚 View Entries</a>
+            </div>
+            
+            <!-- Behavioral Stats -->
+            <div class="behavioral-stats" id="behavioral-stats">
+                <h3>
+                    <span class="tracking-indicator"></span>
+                    Behavioral Data Collection
+                </h3>
+                <div class="progress-container">
+                    <div class="progress-bar" id="data-progress-bar" style="width: 0%;">
+                        <span id="data-progress-text">0/14 entries collected</span>
+                    </div>
+                </div>
+                <div class="data-sufficient-message" id="data-sufficient-message">
+                    ✅ Sufficient data collected! ML model training can begin.
+                </div>
+                <div class="current-session-stats" id="current-session-stats">
+                    <small>Tracking your typing patterns in real-time...</small>
+                </div>
+            </div>
+            
+            <div id="status-message" class="status-message"></div>
+            
+            <form id="diary-form" onsubmit="saveDiaryEntry(event)">
+                <div class="form-group">
+                    <label for="entry-title">📌 Title</label>
+                    <input 
+                        type="text" 
+                        id="entry-title" 
+                        name="title" 
+                        required 
+                        placeholder="What happened today?"
+                        maxlength="200"
+                    >
+                </div>
+                
+                <div class="form-group">
+                    <label for="entry-content">📝 Today's Entry</label>
+                    <textarea 
+                        id="entry-content" 
+                        name="content" 
+                        required 
+                        placeholder="Write about your day... (Type naturally - we're collecting your behavioral patterns)"
+                        minlength="50"
+                    ></textarea>
+                    <small style="color: #999;">
+                        💡 Tip: Write naturally for at least 5 minutes to collect good behavioral data. 
+                        The more you type, the better the system learns your patterns!
+                    </small>
+                </div>
+                
+                <button type="submit" class="btn" id="save-button">Save Entry</button>
+            </form>
+        </div>
+    </div>
+    
+    <script src="js/config.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/behavioral-tracker.js"></script>
+    <script src="js/diary.js"></script>
+    <script>
+        // Initialize diary page
+        initDiaryPage();
+    </script>
+</body>
+</html>
